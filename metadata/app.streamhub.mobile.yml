@@ -1,0 +1,21 @@
+
+Categories:
+  - Multimedia
+License: MIT
+AutoName: StreamHub
+SourceCode: https://github.com/tnischneider39-stack/streamhub
+IssueTracker: https://github.com/tnischneider39-stack/streamhub/issues
+
+Summary: Streaming-Plattform mit Shorts, Lives und Multistreaming
+Description: |
+    StreamHub: Shorts und Lives ansehen sowie Multistreaming zu YouTube und TikTok.
+
+RepoType: git
+Repo: https://github.com/tnischneider39-stack/streamhub.git
+
+Builds: []
+
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: "2.0.0"
+CurrentVersionCode: 3

@@ -1,0 +1,17 @@
+# F-Droid-Repository-Konfiguration
+# Vor dem ersten Lauf anpassen: repo_url (deine HTTPS-Adresse) und repo_name.
+
+repo_url: "https://tnischneider39-stack.github.io/eigener-app-store/repo"
+repo_name: "Mein App Store"
+repo_description: "Meine eigenen Android-Apps."
+archive_older: 0
+
+# Schlüssel für die Signierung des Repository-Index (wird mit keytool erstellt, siehe README)
+repo_keyalias: "mein-store"
+keystore: "../keys/keystore.p12"
+keystorepass: "AENDERN-STARKES-PASSWORT"
+keypass: "AENDERN-STARKES-PASSWORT"
+
+# Ordner mit den Metadaten und den APKs
+repo_dir: "repo"
+metadata_dir: "metadata"

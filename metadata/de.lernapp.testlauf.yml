@@ -1,0 +1,21 @@
+
+Categories:
+  - Education
+License: MIT
+AutoName: Lernapp
+SourceCode: https://github.com/tnischneider39-stack/Lernapp-Testlauf
+IssueTracker: https://github.com/tnischneider39-stack/Lernapp-Testlauf/issues
+
+Summary: Lernapp mit Schul-Lehrplänen, Noten und Führerschein-Theorie
+Description: |
+    Lernapp für Android: Schul-Lehrplänen, Noten und Übungsfragen zur Führerschein-Theorie.
+
+RepoType: git
+Repo: https://github.com/tnischneider39-stack/Lernapp-Testlauf.git
+
+Builds: []
+
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: "3.0"
+CurrentVersionCode: 4

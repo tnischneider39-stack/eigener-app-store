@@ -1,0 +1,62 @@
+name: F-Droid-Repository veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: fdroidserver installieren
+        run: pip install fdroidserver
+
+      - name: Schlüssel aus Secret wiederherstellen
+        env:
+          KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+        run: |
+          mkdir -p keys
+          echo "$KEYSTORE_B64" | base64 -d > keys/keystore.p12
+
+      - name: APKs holen (Release-Assets)
+        # Lege die signierten APKs als GitHub-Release-Assets in den App-Repos ab
+        # oder kopiere sie manuell nach repo/ und committe sie hier.
+        run: echo "Hinweis: APKs liegen in repo/ (manuell committet oder hier heruntergeladen)."
+
+      - name: Index erzeugen
+        env:
+          KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: |
+          sed -i "s#AENDERN-STARKES-PASSWORT#${KEYSTORE_PASS}#g" config.yml
+          fdroid update --create-metadata
+          fdroid update
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: repo
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
